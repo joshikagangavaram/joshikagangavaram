@@ -1,16 +1,62 @@
-## Hi there 👋
+# Joshika Gangavaram
 
-<!--
-**joshikagangavaram/joshikagangavaram** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**AI/ML Student · Software Developer · Technology Explorer**
 
-Here are some ideas to get you started:
+Building practical applications, exploring intelligent systems, and learning by creating.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+I'm pursuing a B.Tech in Artificial Intelligence and Machine Learning. My interests span machine learning, backend engineering, full-stack development, and research-driven technology.
+
+I like working across the stack — from experimenting with models to building the APIs and interfaces that make them useful.
+
+---
+
+### Currently exploring
+
+- Explainable and Responsible AI
+- Applied Machine Learning
+- Backend and Full-Stack Development
+- Document Intelligence and Computer Vision
+- AI applications in Healthcare and Space Technology
+
+### Technologies I work with
+
+**Languages**  
+Python · Java · C · TypeScript
+
+**AI & Data**  
+Scikit-learn · NumPy · Pandas · SHAP · LIME
+
+**Development**  
+FastAPI · Flask · React · Next.js · HTML · CSS
+
+**Tools**  
+Git · GitHub · GitLab · SQLite · Linux · pytest
+
+---
+
+### Selected work
+
+**MediExplain**  
+Explainable heart disease prediction using machine learning, with SHAP and LIME for model interpretability.
+
+**ResearchLens**  
+A research-paper analysis platform for extracting and exploring structured academic information.
+
+**AirGap Parse**  
+An offline-first document processing application for invoice parsing and structured data management.
+
+---
+
+### A little beyond code
+
+Interested in space technology, scientific research, and the ways AI can contribute to real-world challenges.
+
+---
+
+### Find me here
+
+[GitHub](https://github.com/joshikagangavaram) · [LinkedIn](https://www.linkedin.com/in/joshika-gangavaram/)
+
+---
+
+*Learning continuously. Building thoughtfully.*
