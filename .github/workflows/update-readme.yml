@@ -1,0 +1,98 @@
+
+name: Update Profile README
+
+on:
+  schedule:
+    - cron: "30 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Update recent projects
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+          from datetime import datetime
+
+          username = "joshikagangavaram"
+          api_url = f"https://api.github.com/users/{username}/repos?type=owner&sort=updated&per_page=100"
+
+          request = urllib.request.Request(
+              api_url,
+              headers={
+                  "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "profile-readme-updater"
+              }
+          )
+
+          with urllib.request.urlopen(request) as response:
+              repos = json.loads(response.read())
+
+          repos = [
+              repo for repo in repos
+              if not repo["fork"]
+              and not repo["archived"]
+              and repo["name"].lower() != username.lower()
+          ][:5]
+
+          lines = [
+              "<!-- AUTO-PROJECTS:START -->",
+              "## 🚀 Recently Updated Projects",
+              "",
+              f"*Automatically refreshed: {datetime.utcnow().strftime('%d %b %Y')} UTC*",
+              ""
+          ]
+
+          for repo in repos:
+              description = repo.get("description") or "No description added yet."
+              description = description.replace("\n", " ").replace("\r", " ")
+              lines.append(f"- **[{repo['name']}]({repo['html_url']})** — {description}")
+
+          if not repos:
+              lines.append("No public projects found.")
+
+          lines += ["", "<!-- AUTO-PROJECTS:END -->"]
+
+          path = "README.md"
+
+          with open(path, encoding="utf-8") as file:
+              readme = file.read()
+
+          start = "<!-- AUTO-PROJECTS:START -->"
+          end = "<!-- AUTO-PROJECTS:END -->"
+          section = "\n".join(lines)
+
+          if start in readme and end in readme:
+              before, remainder = readme.split(start, 1)
+              _, after = remainder.split(end, 1)
+              updated = before.rstrip() + "\n\n" + section + after
+          else:
+              updated = readme.rstrip() + "\n\n" + section + "\n"
+
+          with open(path, "w", encoding="utf-8") as file:
+              file.write(updated)
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || (
+            git commit -m "Update recent projects [skip ci]"
+            git push
+          )
